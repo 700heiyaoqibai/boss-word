@@ -22,13 +22,20 @@ TEXT = 'Micromanagician'
 MAX_CHARS = 30
 
 
-def main() -> None:
-    if not (1 <= len(TEXT) <= MAX_CHARS) or not TEXT.strip():
+def check_word(text: str) -> None:
+    """Raise SystemExit unless text passes every gate for this bounty."""
+    if not (1 <= len(text) <= MAX_CHARS) or not text.strip():
         raise SystemExit("entry text fails the gate length check")
     # The bounty asks for exactly one word: no spaces, no punctuation
     # padding, nothing but the word itself.
-    if len(TEXT.split()) != 1 or TEXT != TEXT.strip():
+    if len(text.split()) != 1 or text != text.strip():
         raise SystemExit("entry text is not exactly one word")
+    if not text.isalpha():
+        raise SystemExit("entry text must be letters only")
+
+
+def main() -> None:
+    check_word(TEXT)
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
